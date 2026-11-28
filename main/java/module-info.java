@@ -5,4 +5,5 @@ module org.example.examen3_bhm {
 
     opens org.example.examen3_bhm to javafx.fxml;
     exports org.example.examen3_bhm;
+    exports Modelo;
 }

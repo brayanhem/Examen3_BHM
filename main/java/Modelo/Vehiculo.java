@@ -32,4 +32,12 @@ public abstract class Vehiculo {
         return cajon;
     }
 
+    //Metodo abstracto, cada tipo de vehiculo calculara su tarifa
+    //En este caso cada clase que lo herede estara obligada a implementar este metodo
+    public abstract double calcularTarifa();
+
+    @Override
+    public String toString() {
+        return "Cajon"+cajon+"| Placas: "+placas+"| Marca: "+marca+"| Modelo: "+modelo;
+    }
 }
