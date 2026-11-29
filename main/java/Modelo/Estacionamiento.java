@@ -1,5 +1,6 @@
 package Modelo;
 
+import java.io.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -133,17 +134,77 @@ public class Estacionamiento implements GestionArchivos {
             nuevo=new Motocicleta(placas,marca,modelo,cajon);
         }
         vehiculos.put(placas,nuevo);
-
     }
 
+    //Metodos de la interfaz GestionArchivos\\
 
+    //Lee el archivo linea por linea. Si una linea es invalida se anota el
+    //error y se seguira con la siguiente
     @Override
     public void guardar(String ruta) {
+        errores.clear();
+        errorArchivo = "";
+        BufferedReader lector=null;
 
+        try{
+            lector=new BufferedReader(new FileReader(ruta));
+            String linea;
+            int numeroLinea=0;
+
+            while ((linea=lector.readLine())!=null){
+                numeroLinea++;
+                //Error de validacion solo se omite este registro
+                try{
+                    procesarLinea(linea);
+                }catch(DatoInvalidoException e){
+                    errores.add("Linea "+numeroLinea+": "+e.getMessage());
+                }
+            }
+        }catch(IOException e){
+            //Error de lectura del archivo
+            errorArchivo = "Error al leer el archivo"+e.getMessage();
+        }finally{
+            //Se cierra el archivo, haya o no haya errores
+            try{
+                if(lector!=null){
+                    lector.close();
+                }
+            }catch(IOException e){
+                errorArchivo = "Error al cerrar el archivo"+e.getMessage();
+            }
+        }
     }
 
+    //Escribe un vehiculo por linea
+    //tipo;placas;marca,modelo,cajon
     @Override
     public void cargar(String ruta) {
+        errorArchivo = "";
+        BufferedWriter escritor=null;
 
+        try{
+            escritor=new BufferedWriter(new FileWriter(ruta));
+            for(Vehiculo v: vehiculos.values()){
+                String tipo="AUTO";
+                //Se revisa con instanceof que tipo de vehiculo es
+                if(v instanceof Motocicleta){
+                    tipo="MOTO";
+                }
+                escritor.write(tipo+";"+v.getPlacas()+";"+v.getMarca()+";"+v.getModelo()+";"+v.getCajon());
+                escritor.newLine();
+            }
+
+        }catch (IOException e){
+            //Error de Escritura del archivo
+            errorArchivo = "Error al guardar el archivo"+e.getMessage();
+        }finally{
+            try{
+                if(escritor!=null){
+                    escritor.close();
+                }
+            }catch(IOException e){
+                errorArchivo = "Error al cerrar el archivo"+e.getMessage();
+            }
+        }
     }
 }
