@@ -1,0 +1,12 @@
+AUTO;ABC123;Toyota;Corolla;1
+MOTO;XYZ789;Honda;CBR 250;2
+AUTO;DEF456;Nissan;Versa;3
+MOTO;LMN321;Italika;FT150;4
+AUTO;ABC123;Ford;Fiesta;5
+AUTO;GHI789;Mazda;Mazda 3;3
+AUTO;JKL012;Kia;Rio;11
+AUTO;MNO345;Volkswagen;Jetta;abc
+CAMION;PQR678;Volvo;FH;6
+AUTO;STU901;Chevrolet;Aveo
+AUTO;;Renault;Kwid;7
+MOTO;VWX234;Yamaha;R3;8
