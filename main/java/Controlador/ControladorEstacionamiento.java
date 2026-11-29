@@ -23,7 +23,7 @@ public class ControladorEstacionamiento {
         int cargados= estacionamiento.getCantidad()-antes;
 
         String texto= "Vehiculos cargados: "+cargados+"\n";
-        texto=texto+"Registros con error de validacion: "+estacionamiento.getErrores()+"\n";
+        texto=texto+"Registros con error de validacion: "+estacionamiento.getErrores().size()+"\n";
         texto=texto+armarTextoErrores(estacionamiento.getErrores());
 
         //Error de Archivo que se muestra aparte de os de validacion
