@@ -90,6 +90,49 @@ public class Estacionamiento implements GestionArchivos {
             }
         }
 
+        String tipo=campos[0].toUpperCase();
+        String placas=campos[1].toUpperCase();
+        String marca=campos[2];
+        String modelo=campos[3];
+
+        //3-Tipo de vehiculo conocido
+        boolean esAuto=tipo.equals("AUTO")||tipo.equals("AUTOMOVIL");
+        boolean esMoto=tipo.equals("MOTO")||tipo.equals("MOTOCICLETA");
+        if(!esAuto && !esMoto) {
+            throw new DatoInvalidoException("Tipo incorrecto" + campos[0]);
+        }
+
+        //4-El cajon debe de ser numero
+        int cajon;
+        try{
+            cajon=Integer.parseInt(campos[4]);
+        }catch(NumberFormatException e){
+            throw new DatoInvalidoException("El cajon no es un numero" + campos[4]);
+        }
+
+        //5-El cajon debe estar entre 1 y 10
+        if (cajon<1||cajon > totalCajones){
+            throw new DatoInvalidoException("Cajon fuera del rango (1 a"+totalCajones+ cajon);
+        }
+
+        //6-Placas no repetidas
+        if(vehiculos.containsKey(placas)){
+            throw new DatoInvalidoException("Placas duplicadas:"+placas);
+        }
+
+        //7-Cajon no ocupado
+        if(cajonOcupado(cajon)){
+            throw new DatoInvalidoException("El cajon"+ cajon + "ya ocupado");
+        }
+
+        //Si todo esta bien se crea el vehiculo segun su tipo y se guarda
+        Vehiculo nuevo;
+        if(esAuto){
+            nuevo=new Automovil(placas,marca,modelo,cajon);
+        }else{
+            nuevo=new Motocicleta(placas,marca,modelo,cajon);
+        }
+        vehiculos.put(placas,nuevo);
 
     }
 
