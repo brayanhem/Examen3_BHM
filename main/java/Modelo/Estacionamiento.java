@@ -41,7 +41,15 @@ public class Estacionamiento implements GestionArchivos {
 
     //Regresa todos los vehiculos para mostrarlos en pantalla
     public ArrayList<Vehiculo> getVehiculos(){
-        return new ArrayList<>(vehiculos.values());
+        ArrayList<Vehiculo> lista = new ArrayList<Vehiculo>();
+        for (int cajon = 1; cajon <= totalCajones; cajon++) {
+            for (Vehiculo v : vehiculos.values()) {
+                if (v.getCajon() == cajon) {
+                    lista.add(v);
+                }
+            }
+        }
+        return lista;
     }
 
 
@@ -141,7 +149,7 @@ public class Estacionamiento implements GestionArchivos {
     //Lee el archivo linea por linea. Si una linea es invalida se anota el
     //error y se seguira con la siguiente
     @Override
-    public void guardar(String ruta) {
+    public void cargar(String ruta) {
         errores.clear();
         errorArchivo = "";
         BufferedReader lector=null;
@@ -178,13 +186,13 @@ public class Estacionamiento implements GestionArchivos {
     //Escribe un vehiculo por linea
     //tipo;placas;marca,modelo,cajon
     @Override
-    public void cargar(String ruta) {
+    public void guardar(String ruta) {
         errorArchivo = "";
         BufferedWriter escritor=null;
 
         try{
             escritor=new BufferedWriter(new FileWriter(ruta));
-            for(Vehiculo v: vehiculos.values()){
+            for(Vehiculo v: getVehiculos()){
                 String tipo="AUTO";
                 //Se revisa con instanceof que tipo de vehiculo es
                 if(v instanceof Motocicleta){
