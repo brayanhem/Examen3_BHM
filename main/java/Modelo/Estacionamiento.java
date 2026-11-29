@@ -24,6 +24,74 @@ public class Estacionamiento implements GestionArchivos {
         totalCajones = 10;
     }
 
+    //Busca un vehiculo por medio de sus placas
+    //Regresara null si no existe
+    public Vehiculo buscar(String placas){
+        String clave=placas.trim().toUpperCase();
+        return vehiculos.get(clave);
+    }
+
+    //Retira un vehiculo por sus placas
+    //Regresa el vehiculo retirado o null si no existia
+    public Vehiculo retirar(String placas){
+        String clave=placas.trim().toUpperCase();
+        return vehiculos.get(clave);
+    }
+
+    //Regresa todos los vehiculos para mostrarlos en pantalla
+    public ArrayList<Vehiculo> getVehiculos(){
+        return new ArrayList<>(vehiculos.values());
+    }
+
+
+    public int getCantidad(){
+        return vehiculos.size();
+    }
+
+    //Regresa los erorers de validacion de la ultima carga que se realice
+    public ArrayList<String> getErrores(){
+        return errores;
+    }
+
+    //Regresa el error de archivo de la ultima carga o guardado pone " " sin no hubo
+    public String getErrorArchivo(){
+        return errorArchivo;
+    }
+
+    //Revisa si un cajon ya esta ocupado por algun vehiculo
+    private boolean cajonOcupado(int cajon){
+        for(Vehiculo v: vehiculos.values()){
+            if(v.getCajon()==cajon){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //Validadcion del registro\\
+
+    //Revisa una linea y si es correcta, agrega el vehiculo
+    //Si algo esta mal, lanza DatoInvalidoException con el motivo.
+    private void procesarLinea(String linea)throws DatoInvalidoException{
+        //El -1 hace que split tambien cuente los campos vacios del final
+        String[]campos=linea.split(";",-1);
+
+        //1-Numero correcto de campos: tipo;placas;marca;modelo;cajon
+        if(campos.length != 5){
+            throw new DatoInvalidoException("Numero incorrecto de campos, hay"
+                    +campos.length+"en vez de 5");
+        }
+
+        //2-Ningun campo puede estar vacio
+        for(int i=0; i<campos.length; i++){
+            campos[i]=campos[i].trim();
+            if(campos[i].isEmpty()){
+                throw new DatoInvalidoException("Hay un campo vacio");
+            }
+        }
+
+
+    }
 
 
     @Override

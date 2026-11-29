@@ -36,6 +36,7 @@ public abstract class Vehiculo {
     //En este caso cada clase que lo herede estara obligada a implementar este metodo
     public abstract double calcularTarifa();
 
+    //Texto con los datos del vehiculo
     @Override
     public String toString() {
         return "Cajon"+cajon+"| Placas: "+placas+"| Marca: "+marca+"| Modelo: "+modelo;
